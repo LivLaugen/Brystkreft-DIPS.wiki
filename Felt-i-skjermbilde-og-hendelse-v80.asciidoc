@@ -1,0 +1,145 @@
+= Brystkreft–DIPS/Oncology–Breast–Medical–Evaluation
+
+[cols="1,1,1,1", options="header"]
+|===
+|Felt i skjermbilde |Type respons/hendelse |Logikk i dokumentet |Kommentarer / beskrivelser
+
+|Anamnese |Fritekst | | 
+|Henvisningsårsak | |Ved valg "symptomer": automatisk "finnes det symptomer eller sykdomstegn" = ja | 
+|Finnes det symptomer eller sykdomstegn | |Ja hvis "Symptomer" er krysset på Henvisningsårsak | 
+|Ja – debut første symptom/sykdomstegn | |Viser symptomdebut + symptomer-liste | 
+|Annet (spesifiser) | | |Må skrives i Anamnese-feltet
+
+|Har pasienten tidligere hatt kreft | |Ved "ja": vis "Merknad om tidligere kreft" + spørsmål om tidligere kreftbehandling | 
+|Merknad om tidligere kreft | |Problem/diagnose + tidspunkt + kommentar (kan gjentas) |Kommentaren vises ikke i behandlingssammendrag 
+|Har pasienten hatt tidligere kreftbehandling | |Ved "ja": vis "Merknad om tidligere kreftbehandling" | 
+|Merknad om tidligere kreftbehandling | |Prosedyre, start, stopp, kommentar (kan gjentas) |Prosedyrenavn er obligatorisk. Kommentar vises ikke i sammendrag 
+
+|Er bildediagnostiske undersøkelser gjennomført | |Ved "ja": vis liste over modaliteter + kommentar | 
+|Overordnet beskrivelse bilder |Fritekst | | 
+|Mammografi |Avkryssingsboks | | 
+|Resymé mammografi |Fritekst | | 
+|Undersøkelsesdato |Dato | |Kun måned og år 
+|Metode |Flervalgsfelt | | 
+
+|Ultralyd-undersøkelse |Avkryssingsboks | | 
+|Resymé ultralyd |Fritekst | | 
+|Undersøkelsesdato |Dato | |Kun måned og år 
+|Anatomisk lokalisering |Avkryssing + fritekst | | 
+
+|MR-undersøkelse |Avkryssingsboks | | 
+|Resymé MR |Fritekst | | 
+|Undersøkelsesdato |Dato | |Kun måned og år 
+|Anatomisk lokalisering |Avkryssing + fritekst | | 
+
+|CT-undersøkelse |Avkryssingsboks | | 
+|Resymé CT |Fritekst | | 
+|Undersøkelsesdato |Dato | |Kun måned og år 
+|Anatomisk lokalisering |Avkryssing + fritekst | | 
+
+|PET-CT |Avkryssingsboks | | 
+|Resymé |Fritekst | | 
+|Undersøkelsesdato |Dato | |Kun måned og år 
+
+|Skjelettscintigrafi |Avkryssingsboks |Logikk: NM + anatomisk lokalisering er skjult | 
+|Resymé |Fritekst | | 
+|Undersøkelsesdato |Dato | |Kun måned og år 
+
+|Lesjon/funn Høyre |Gjenta-bar | | 
+|Navn på kroppsdel |Avkryssingsboks | |Obligatorisk 
+|Lesjon/funn navn/ID |Tekstfelt | |Arves til patologi 
+|Lengste tverrmål |Tall (mm)| |Uten desimaler 
+|Lengde 2 |Tall (mm)| |Uten desimaler 
+|Lengde 3 |Tall (mm)| |Uten desimaler 
+|Utvidet beskrivelse |Fritekst | | 
+|Anatomisk lokalisasjon |Nedtrekksmeny | | 
+|Sirkulær retning |Nedtrekksmeny | | 
+|Avstand fra midtpunkt |Tall (mm)| |Midtpunkt = brystvorte 
+|Type markør |Nedtrekksmeny | | 
+|Status markør |Avkryssingsboks | | 
+|Beskrivelse markør |Fritekst | | 
+|Forkalkning |Avkryssingsboks | | 
+|Tolkning forkalkning |Avkryssingsboks |Vises ved forkalkning | 
+|Kommentar forkalkning |Fritekst |Vises ved forkalkning | 
+
+|Patologi | |Logikk: anatomisk lokalisasjon arves, men skjult | 
+|Rekvisisjonsnummer |Tekstfelt | | 
+|Dato/tid prøvetakning |Dato + tid | | 
+|Lesjon/funn navn/ID | |Arves fra bildediagnostikk | 
+|Prøvetakningsmetode |Nedtrekksmeny | | 
+|Prøvemateriale |Automatisk |FNAC = cytologi; ellers vev |Skjult 
+|Diagnose/tumormorfologi |Nedtrekksmeny | | 
+|Tilleggsbeskrivelse |Fritekst | | 
+|Gradering (NGS) |Avkryssingsboks | | 
+
+|Analyseresultat | | | 
+|Imprint |Avkryssingsboks |Setter testmetode i bakgrunn | 
+|Kommentar imprint |Fritekst | | 
+|ER (østrogenreseptor) |Avkryssingsboks |
+•	< 10% (Negativ)
+•	>10 < 50% (Positiv)
+•	>50% (Positiv)
+•	Ubestemt
+•	Ikke utført
+| 
+|Analyseresultat ER |Automatisk |SNOMED-CT basert på ER-valg; skjult | 
+|PR (progesteronreseptor) |Avkryssingsboks |"<10%, >10–50%, >50%, ubestemt, ikke utført"| 
+|Analyseresultat PR |Automatisk |SNOMED-CT basert på PR-valg; skjult | 
+|HER2 (ICH) |Avkryssingsboks |Koder •	F29601 HER2 negativ (0)
+•	F29602 HER 2 usikker/borderline (1+2+)
+•	F29603 HER2 positiv (3+)
+| 
+|HER2 (ISH) |Avkryssingsboks |Koder •	F29605 HER2 positiv ved ISH
+•	F29604 HER2 negativ ved ISH
+ | 
+|Prosent Ki‑67 |Tall (%) | | 
+|PD‑L1 (CD274) |Avkryssingsboks |•	260385009 Negativt
+•	10828004 Positivt
+•	419984006 Inkonklusiv
+•	385660001 Ikke utført
+ | 
+|Cytologi |Avkryssingsboks | | 
+|Kommentar cytologi |Fritekst | | 
+
+|Lesjon/funn Venstre |Gjenta-bar | |Lik høyre, men venstre side 
+
+|Gentest | |Logikk: genetisk test arketype skjult | 
+|Tilbudt gentest? |Ja/nei/ukjent | | 
+|Merknad om gentest |Fritekst | | 
+|Tatt gentest? |Ja/nei/ukjent | | 
+|Dato/tid prøvetakning |Dato + tid | | 
+|Rekvisisjonsnummer |Tekstfelt | | 
+|Type prøvemateriale |Automatisk |Blodprøve |Skjult 
+|Resultat genanalyse |Fritekst | | 
+
+|Nåværende problemstilling| |Logikk: Det ligger en  kode under som settes så fort man skriver noe i bolken "Nåværende problemstilling" - koden er Neoplastisk sykdom. Dette gjør at det alltid settes en kode i bakgrunnen og at den diagnose elementet som vises i skjermbildet ikke er obligatorisk. |Neoplastisk sykdom (SNOMED-CT: 55342001)
+Designkommentar: Denne skal ikke vises i skjermbildet, men settes skjult. Da trenger ikke diagnosen å være obligatorisk, og den finnes i clusteret Problem/diagnose detaljer
+  
+|Diagnose |ICD‑10 søk |Ikke obligatorisk | 
+|Dato/tid klinisk bekreftelse |Dato | | 
+|Beliggenhet |Avkryssingsboks | | 
+|Tumorutbredelsesmønster |Avkryssingsboks | | 
+|Merknad om diagnose |Fritekst | | 
+
+|cTNM‑klassifikasjon klinisk| |SNOMED‑CT koder | Se mulige verdier: https://www.helsedirektoratet.no/retningslinjer/brystkreft--handlingsprogram/diagnostisering-og-utredning/tnm-klassifikasjon
+|Primærtumor (T) |Nedtrekksmeny | | 
+|Regionale lymfeknuter (N) |Nedtrekksmeny |Viser metastase-felt ved annet enn NX/N0 | 
+|Fjernmetastase (M) |nedtrekksmeny, ved valg av M annet enn 0 vil feltet "Fjernmetastaser (M)" dukke opp|Viser metastase‑felt ved M1 | Logikk: ved valg av M1 vil feltet "Fjernmetastaser (M)" dukke opp
+|Multiple primærtumorer (m) |Tall | | 
+|Residiv (r) |Avkryssingsboks | | 
+|TNM‑vurdering |Tekst |Oppsummering av T,N,M‑valg | rcT2(m3)cNXcM1
+|TNM‑utgave |Tekst | | 
+|Regionale lymfeknutemetastase | |Skjult felt |Regionale lymfeknutemetastase (SNOMED-CT: 399374009)
+Designkommentar: Denne visis ikke i skjermbildet. 
+
+|Regional metastaser ICD‑10 |ICD‑10 søk | | 
+|Metode (regional) |Nedtrekksmeny |“Annet” viser tekstfelt | 
+|Fjernmetastase (M) skjult | |SNOMED‑CT: 399409002 | 
+|Lokalisering av metastaser |Valgliste flervalg | | 
+|Metode (metastaser) |Nedtrekksmeny |“Annet” viser tekstfelt | 
+|Stadieinndeling kreft |Nedtrekksmeny |Del av TNM‑cluster | 
+|Klinisk sikker kreft ved utredningstidspunkt |Valgliste |Vises under spesielle betingelser | 
+|Tentativ videre plan/behandling |Fritekst | | 
+|Autosammendrag | |Noe felt mangler – oppfølging nødvendig | 
+
+|===
