@@ -134,11 +134,16 @@ Designkommentar: Denne visis ikke i skjermbildet.
 
 |Regional metastaser ICD‑10 |ICD‑10 søk | | 
 |Metode (regional) |Nedtrekksmeny |“Annet” viser tekstfelt | 
-|Fjernmetastase (M) skjult | |SNOMED‑CT: 399409002 | 
-|Lokalisering av metastaser |Valgliste flervalg | | 
+|Fjernmetastase (M) skjult | |Denne vises ikke i skjermbildet. Fjernmetastase 399409002 | 
+|Lokalisering av metastaser |Valgliste flervalg | Lokigkk: Det er satt inn fjernmetastase og så lagt inn koder for anatomisk lokalisasjon.  | 
 |Metode (metastaser) |Nedtrekksmeny |“Annet” viser tekstfelt | 
 |Stadieinndeling kreft |Nedtrekksmeny |Del av TNM‑cluster | 
-|Klinisk sikker kreft ved utredningstidspunkt |Valgliste |Vises under spesielle betingelser | 
+|Klinisk sikker kreft ved utredningstidspunkt |Nedtrekksmeny eller valgliste. Vises kun ved visse betingelser.
+•	Bekreftet (kreftdiagnose på grunnlag av kliniske funn)
+•	Usikker  (usikker om tumor er beningn eller malign)
+•	Forstadium (DCIS)
+•	Ingen tegn til malign neoplasme/kreft
+|Logikk: Designkommentar: Vises bare når Tumor cT = 0 eller X og Lymfeknuter cN = 0 eller X og Ingen Metastaser = true eller Fjernmet Ikke US = true ises under spesielle betingelser | 
 |Tentativ videre plan/behandling |Fritekst | | 
 |Autosammendrag | |Noe felt mangler – oppfølging nødvendig | 
 
