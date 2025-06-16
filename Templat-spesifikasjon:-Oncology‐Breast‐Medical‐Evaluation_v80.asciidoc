@@ -1,7 +1,13 @@
+Spesifikasjonen for templat for dokumentet "Utredning bryst ONK" 
+Her finner man hvilket kodeverk og koder som er brukt for dette dokumentet. 
+I tillegg er det lagt inn en rekke designkommentarer og forklaringer på dataelementene. 
+
 
 :toc:
 :toc-title: Innholdsfortegnelse
 :toclevels: 2
+
+
 
 = Oncology-General-Reception-Journal
 
