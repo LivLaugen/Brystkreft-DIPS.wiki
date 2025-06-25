@@ -1,5 +1,7 @@
 = Brystkreft–DIPS/Oncology–Breast–Medical–Evaluation
 
+PDF med bilde av skjermbilder finnes her https://github.com/LivLaugen/Brystkreft-DIPS/blob/main/Brystkreft_utredning.v80_skjermbilder.pdf
+
 [cols="1,1,1,1", options="header"]
 |===
 |Felt i skjermbilde |Type respons/hendelse |Logikk i dokumentet |Kommentarer / beskrivelser
